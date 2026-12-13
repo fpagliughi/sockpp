@@ -48,7 +48,7 @@ inet_address::inet_address(uint32_t addr, in_port_t port) {
     addr_.sin_family = AF_INET;
     addr_.sin_addr.s_addr = htonl(addr);
     addr_.sin_port = htons(port);
-#if defined(__APPLE__) || defined(BSD)
+#if defined(__APPLE__) || defined(BSD) || defined(__QNX__)
     addr_.sin_len = (uint8_t)SZ;
 #endif
 }
@@ -148,7 +148,7 @@ result<inet_address> inet_address::create(const string& saddr, in_port_t port) n
     addr.sin_family = AF_INET;
     addr.sin_addr.s_addr = res.value();
     addr.sin_port = htons(port);
-#if defined(__APPLE__) || defined(BSD)
+#if defined(__APPLE__) || defined(BSD) || defined(__QNX__)
     addr.sin_len = (uint8_t)SZ;
 #endif
     return inet_address{addr};
@@ -188,7 +188,7 @@ inet6_address::inet6_address(const in6_addr& addr, in_port_t port) {
     addr_.sin6_family = AF_INET6;
     addr_.sin6_addr = addr;
     addr_.sin6_port = htons(port);
-#if defined(__APPLE__) || defined(BSD)
+#if defined(__APPLE__) || defined(BSD) || defined(__QNX__)
     addr_.sin6_len = (uint8_t)SZ;
 #endif
 }
@@ -273,7 +273,7 @@ result<inet6_address> inet6_address::create(const string& saddr, in_port_t port)
     addr.sin6_family = AF_INET6;
     addr.sin6_addr = res.value();
     addr.sin6_port = htons(port);
-#if defined(__APPLE__) || defined(BSD)
+#if defined(__APPLE__) || defined(BSD) || defined(__QNX__)
     addr.sin6_len = (uint8_t)SZ;
 #endif
     return inet6_address{addr};
